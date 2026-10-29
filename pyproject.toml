@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vunit-janushdl"
+version = "0.1.0"
+description = "A VUnit package providing support for JanusHDL."
+urls = {homepage = "https://github.com/VUnit/vunit-janushdl"}
+readme = "README.md"
+license = "MPL-2.0"
+license-files = ["LICENSE.md"]
+authors = [
+  {name = "Lars Asplund", email = "lars.anders.asplund@gmail.com"}
+]
+keywords = ["vunit", "vunitpkg", "verification", "vhdl", "fpga", "asic", "janushdl", "simulator"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+  "Natural Language :: English",
+  "Intended Audience :: Developers",
+]
+dependencies = [
+  "vunit_hdl>=5.0.0.dev16",
+]
+
+[tool.setuptools]
+# Don't include files in the wheel unless specified in [tool.setuptools.package-data].
+include-package-data = false
+
+[tool.setuptools.packages.find]
+# Search for Python packages (dictionary containing __init__.py) starting at this point.
+where = ["src"]
+
+# Only include the Python package named "vunit_janushdl".
+# This prevents accidentally packaging unrelated directories.
+include = ["vunit_janushdl"]
+
+[tool.setuptools.package-data]
+# Declare non-Python files that should be included inside
+# the vunit_janushdl Python package in both the wheel and sdist.
+# All paths are relative to the vunit_janushdl/ package directory.
+vunit_janushdl = [
+  "vunit_pkg.toml",
+]
+
+[tool.black]
+line-length = 120
