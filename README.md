@@ -59,9 +59,9 @@ JanusHDL keeps no libraries on disk. So the interface doesn't compile file by fi
 
 Mixed languages, per-file flags and standards, `--elaborate` and `--keep-compiling` (Windows x86-64):
 
-- All `vunit/vhdl/*/run.py` suites except `python`: 1338 of 1338 pass (JanusHDL 0.30.0).
+- All `vunit/vhdl/*/run.py` suites except `python`: 1338 of 1338 pass (JanusHDL 0.40.0).
 - `tests/acceptance/artificial/vhdl/run.py --elaborate`: the result `test_artificial_elaborate_only` expects.
-- `tests/acceptance/artificial/verilog/run.py`: the results `test_artificial_verilog` expects. This needs a JanusHDL released after 0.30.0, for `$stop` in a function (the SystemVerilog runner's `cleanup()`), `$error` at the stop level stopping the run at once, and VHDL test benches that no longer run a project's SystemVerilog test benches beside them.
+- `tests/acceptance/artificial/verilog/run.py`: the results `test_artificial_verilog` expects, with JanusHDL 0.40.0. This needs JanusHDL 0.31.0 or later, for `$stop` in a function (the SystemVerilog runner's `cleanup()`), `$error` at the stop level stopping the run at once, and VHDL test benches that no longer run a project's SystemVerilog test benches beside them.
 - A mixed project: a VHDL-2008 test bench using Verilog and SystemVerilog modules with an include directory and a define, a VHDL-93 file, a file with `--psl` of its own, a SystemVerilog test bench, and a broken library with and without `--keep-compiling`.
 
 The first version (JanusHDL 0.7.0, Linux x86-64):
